@@ -1,17 +1,20 @@
 export interface SteamGame {
   appid: number;
   name: string;
-  playtime_forever: number; // in minutes
-  playtime_2weeks?: number; // in minutes
-  rtime_last_played?: number; // unix timestamp
+  playtime_forever: number;
+  playtime_2weeks?: number;
+  rtime_last_played?: number;
 }
 
 export interface SteamAchievement {
   apiname: string;
-  achieved: number; // 0 or 1
+  achieved: number;
   unlocktime: number;
 }
 
+/**
+ * Service for communicating with the Steam Web API to retrieve user library and stats.
+ */
 export class SteamService {
   private apiKey: string;
   private steamId: string;
@@ -21,7 +24,9 @@ export class SteamService {
     this.steamId = steamId;
   }
 
-  // Fetch all owned games from Steam Web API
+  /**
+   * Fetches owned games list for configured user from Steam Web API.
+   */
   async getOwnedGames(): Promise<SteamGame[]> {
     if (!this.apiKey || !this.steamId) {
       throw new Error('Steam API Key or Steam ID is missing');
@@ -31,14 +36,16 @@ export class SteamService {
 
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Steam API returned status ${response.status}`);
+      throw new Error(`Steam API HTTP ${response.status}`);
     }
 
     const data = (await response.json()) as any;
     return (data.response?.games || []) as SteamGame[];
   }
 
-  // Fetch player achievements for a game to count unlocked vs total
+  /**
+   * Fetches player achievement progress for a specific Steam AppID.
+   */
   async getGameAchievements(appid: number): Promise<{ unlocked: number; total: number; achievements: SteamAchievement[] } | null> {
     if (!this.apiKey || !this.steamId) {
       return null;
@@ -49,7 +56,7 @@ export class SteamService {
     try {
       const response = await fetch(url);
       if (!response.ok) {
-        // Some games don't support achievements, which returns 400 Bad Request. Treat as no achievements.
+        // Games without achievement support return 400 Bad Request; treat as 0 achievements
         return { unlocked: 0, total: 0, achievements: [] };
       }
 
@@ -60,7 +67,7 @@ export class SteamService {
 
       return { unlocked, total, achievements };
     } catch (e) {
-      console.warn(`Could not fetch achievements for app ${appid}:`, e);
+      console.warn(`[SteamService] Unable to retrieve achievements for AppID ${appid}:`, e);
       return { unlocked: 0, total: 0, achievements: [] };
     }
   }

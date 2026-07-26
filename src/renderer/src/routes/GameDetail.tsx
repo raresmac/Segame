@@ -3,41 +3,8 @@ import { useParams, useNavigate, Link } from '@tanstack/react-router';
 import { ArrowLeft, Star, Clock, Calendar, Check, Award, Eye, Edit3, Tag, Heart } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
-interface GameDetails {
-  appid: number;
-  name: string;
-  playtimeForever: number;
-  playtime2Weeks: number | null;
-  lastPlayed: number | null;
-  metadata: {
-    summary: string | null;
-    storyline: string | null;
-    igdbRating: number | null;
-    releaseDate: number | null;
-    genres: string[];
-    developers: string[];
-    coverUrl: string | null;
-    bannerUrl: string | null;
-  } | null;
-  userData: {
-    rating: number | null;
-    notes: string | null;
-    completionStatus: 'backlog' | 'playing' | 'finished' | 'completed_100';
-    firstPlayedDate: number | null;
-    lastPlayedDate: number | null;
-    completionDate: number | null;
-    achievementsTotal: number;
-    achievementsUnlocked: number;
-    isFavorite: number;
-    ratingPrompted: number;
-  };
-  collections: Array<{ id: number; name: string }>;
-}
+import { GameDetails, Collection } from '../../shared/types';
 
-interface Collection {
-  id: number;
-  name: string;
-}
 
 export function GameDetail() {
   const { appid } = useParams({ from: '/game/$appid' });

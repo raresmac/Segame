@@ -17,7 +17,13 @@ const rootRoute = createRootRoute({
     return (
       <div className="flex h-screen w-screen bg-[#07090e] text-slate-100 overflow-hidden relative">
         {/* Subtle background glow effect */}
-        <div className="absolute top-0 left-0 right-0 h-[300px] bg-seanime-radial pointer-events-none z-0" />
+        <div className="absolute inset-0 bg-seanime-radial pointer-events-none z-0" />
+
+        {/* Dancing background blobs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+          <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-accent-500/12 blur-[120px] animate-blob-one" />
+          <div className="absolute bottom-[-15%] right-[-10%] w-[700px] h-[700px] rounded-full bg-indigo-500/12 blur-[150px] animate-blob-two" />
+        </div>
 
         {/* Premium Glassmorphic Sidebar */}
         <aside className="w-64 h-full glass-panel flex flex-col border-r border-white/5 z-10 shrink-0">

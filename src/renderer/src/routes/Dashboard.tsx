@@ -2,25 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { Search, Star, Award, FolderOpen, Flame, Compass } from 'lucide-react';
 
-interface Game {
-  appid: number;
-  name: string;
-  playtimeForever: number;
-  playtime2Weeks: number | null;
-  lastPlayed: number | null;
-  coverUrl: string | null;
-  bannerUrl: string | null;
-  rating: number | null;
-  completionStatus: 'backlog' | 'playing' | 'finished' | 'completed_100' | null;
-  isFavorite: number;
-  achievementsTotal: number;
-  achievementsUnlocked: number;
-}
+import { Game, Collection, ExternalSearchResult } from '../../shared/types';
 
-interface Collection {
-  id: number;
-  name: string;
-}
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -39,9 +22,12 @@ export function Dashboard() {
   // Add Game Modal States
   const [showAddModal, setShowAddModal] = useState(false);
   const [externalSearchQuery, setExternalSearchQuery] = useState('');
-  const [externalResults, setExternalResults] = useState<any[]>([]);
+  const [externalResults, setExternalResults] = useState<ExternalSearchResult[]>([]);
   const [searchingExternal, setSearchingExternal] = useState(false);
   const [externalError, setExternalError] = useState('');
+
+  // Grid Zoom state (steps: 150, 180, 210, 240, 270, 300)
+  const [cardSize, setCardSize] = useState(180);
 
   // Load library & collections
   const loadData = async () => {
@@ -138,7 +124,7 @@ export function Dashboard() {
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold tracking-wide uppercase bg-slate-500/20 text-slate-400 border border-slate-500/20">
+          <span className="px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wide uppercase bg-slate-950/80 text-slate-300 border border-white/10 backdrop-blur-sm shadow-md">
             Backlog
           </span>
         );
@@ -162,6 +148,21 @@ export function Dashboard() {
 
         {/* Collections filter */}
         <div className="flex items-center gap-4">
+          {/* Zoom Slider */}
+          <div className="flex items-center gap-2 border-r border-white/10 pr-4 mr-1 flex-shrink-0 h-6">
+            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Zoom</span>
+            <input
+              type="range"
+              min="150"
+              max="300"
+              step="30"
+              value={cardSize}
+              onChange={(e) => setCardSize(Number(e.target.value))}
+              className="w-20 accent-accent-500 h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
+            />
+            <span className="text-[10px] text-slate-400 font-mono w-8 text-right">{cardSize}px</span>
+          </div>
+
           <div className="flex items-center gap-3">
             <FolderOpen size={14} className="text-slate-400" />
             <select
@@ -238,7 +239,11 @@ export function Dashboard() {
             <p className="text-sm">No games found. Try syncing in settings or adjusting filters.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+          <div
+            key={cardSize}
+            className="grid justify-center sm:justify-start gap-6"
+            style={{ gridTemplateColumns: `repeat(auto-fill, ${cardSize}px)` }}
+          >
             {games.map((game) => (
               <div
                 key={game.appid}

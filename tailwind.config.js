@@ -33,7 +33,7 @@ module.exports = {
         'glow': '0 0 15px 2px rgba(14, 165, 233, 0.3)',
       },
       backgroundImage: {
-        'seanime-radial': 'radial-gradient(circle at top, rgba(14, 165, 233, 0.15) 0%, transparent 60%)',
+        'seanime-radial': 'radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08) 0%, transparent 80%)',
       }
     },
   },
