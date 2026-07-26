@@ -111,7 +111,3 @@ Segame/
 ├── drizzle.config.ts  # Database config
 └── package.json
 ```
-
-## License
-
-MIT
