@@ -21,4 +21,16 @@ export default defineConfig({
     },
     cleanDistPath: true,
   },
+  tools: {
+    rspack: {
+      module: {
+        parser: {
+          javascript: {
+            // @tanstack/react-router dynamically accesses React["use"] (React 19 API)
+            exportsPresence: false,
+          },
+        },
+      },
+    },
+  },
 });

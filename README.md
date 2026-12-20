@@ -4,6 +4,13 @@ Segame is a desktop game library tracker built with Electron, React, and TypeScr
 
 Inspired by the UI of Seanime, it runs locally on your computer without relying on external web servers to store your personal library data.
 
+## Screenshots / Demo
+
+<!-- Replace these placeholders with actual screenshots saved under docs/screenshots/ -->
+| Dashboard | Game Detail |
+| --- | --- |
+| ![Dashboard Screenshot](docs/screenshots/dashboard.png) | ![Game Detail Screenshot](docs/screenshots/detail.png) |
+
 ## Features
 
 - **Steam Library Sync**: Import your Steam games, total playtime, recent activity, and achievement progress via Steam Web APIs.
@@ -71,24 +78,34 @@ The app follows a standard Electron setup with a decoupled service and repositor
 
 - Node.js 18 or later
 - npm
-- Steam Web API Key and 64-bit Steam ID (configurable in settings)
+- Steam Web API Key and 17-digit public Steam ID (required for Steam sync)
+- Twitch / IGDB credentials (optional — for game metadata and adding non-Steam games)
+- SteamGridDB API Key (optional — for high-resolution covers and hero banners)
 
 ## Setup and Running
 
 1. Clone the repository and install dependencies:
    ```bash
-   git clone https://github.com/your-username/segame.git
-   cd segame
+   git clone https://github.com/raresmac/Segame.git
+   cd Segame
    npm install
    ```
 
-2. Start the app in development mode:
+2. Configure API credentials (optional `.env`, or enter them in the in-app **Settings** tab):
+   ```bash
+   cp .env.example .env
+   ```
+   Values saved in the in-app **Settings** tab are stored in the local SQLite database and take precedence over `.env`. All supported keys:
+   - `STEAM_API_KEY` — from https://steamcommunity.com/dev/apikey (required for Steam sync)
+   - `STEAM_USER_ID` — your public 17-digit Steam ID (required for Steam sync)
+   - `IGDB_CLIENT_ID` & `IGDB_CLIENT_SECRET` — from a Twitch Developer app at https://dev.twitch.tv/console (optional)
+   - `STEAMGRIDDB_API_KEY` — from https://www.steamgriddb.com/profile/api (optional)
+
+3. Start the app in development mode:
    ```bash
    npm run dev
    ```
    This compiles the main process TS files, runs the Rsbuild dev server for the renderer, and launches Electron.
-
-3. Add your Steam API key and Steam ID in the Settings tab inside the app to sync your library.
 
 ## Project Commands
 
@@ -111,3 +128,7 @@ Segame/
 ├── drizzle.config.ts  # Database config
 └── package.json
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
