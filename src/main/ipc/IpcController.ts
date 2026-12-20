@@ -58,6 +58,11 @@ export class IpcController {
       return { success: true };
     });
 
+    ipcMain.handle('library:delete-game', async (_, appid: number) => {
+      await this.gameRepo.deleteGame(appid);
+      return { success: true };
+    });
+
     // Library Sync Handler
     ipcMain.handle('library:sync', async () => {
       const window = this.getMainWindow();

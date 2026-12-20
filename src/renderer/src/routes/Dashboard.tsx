@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import { Search, Star, Award, FolderOpen, Flame, Compass } from 'lucide-react';
+import { Search, Star, Award, FolderOpen, Flame, Compass, Trash2, ExternalLink } from 'lucide-react';
 
 import { Game, Collection, ExternalSearchResult } from '../../shared/types';
 
@@ -28,6 +28,36 @@ export function Dashboard() {
 
   // Grid Zoom state (steps: 150, 180, 210, 240, 270, 300)
   const [cardSize, setCardSize] = useState(180);
+
+  // Right-click context menu state
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number; game: Game } | null>(null);
+
+  useEffect(() => {
+    if (!contextMenu) return;
+    const close = () => setContextMenu(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('click', close);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('click', close);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [contextMenu]);
+
+  const handleRemoveGame = async (game: Game) => {
+    setContextMenu(null);
+    if (!window.confirm(`Remove "${game.name}" from your library?`)) return;
+    try {
+      await window.api.deleteGame(game.appid);
+      loadData();
+    } catch (err: any) {
+      alert(`Failed to remove game: ${err.message}`);
+    }
+  };
 
   // Load library & collections
   const loadData = async () => {
@@ -248,6 +278,10 @@ export function Dashboard() {
               <div
                 key={game.appid}
                 onClick={() => navigate({ to: `/game/${game.appid}` })}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setContextMenu({ x: e.clientX, y: e.clientY, game });
+                }}
                 className="group cursor-pointer space-y-2 relative"
               >
                 {/* 2:3 Game Artwork Cover Card */}
@@ -310,6 +344,34 @@ export function Dashboard() {
           </div>
         )}
       </div>
+
+      {/* Right-click context menu */}
+      {contextMenu && (
+        <div
+          style={{ top: contextMenu.y, left: contextMenu.x }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed z-50 min-w-[180px] rounded-xl bg-[#0f1420] border border-white/10 shadow-glass p-1.5 backdrop-blur-md"
+        >
+          <button
+            onClick={() => {
+              const id = contextMenu.game.appid;
+              setContextMenu(null);
+              navigate({ to: `/game/${id}` });
+            }}
+            className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium text-slate-200 hover:bg-white/10 flex items-center gap-2 transition"
+          >
+            <ExternalLink size={13} className="text-slate-400" />
+            Manage Game
+          </button>
+          <button
+            onClick={() => handleRemoveGame(contextMenu.game)}
+            className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium text-rose-400 hover:bg-rose-500/15 flex items-center gap-2 transition"
+          >
+            <Trash2 size={13} />
+            Remove from Library
+          </button>
+        </div>
+      )}
 
       {/* Add Game Modal Overlay */}
       {showAddModal && (

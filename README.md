@@ -6,7 +6,6 @@ Inspired by the UI of Seanime, it runs locally on your computer without relying 
 
 ## Screenshots / Demo
 
-<!-- Replace these placeholders with actual screenshots saved under docs/screenshots/ -->
 | Dashboard | Game Detail |
 | --- | --- |
 | ![Dashboard Screenshot](docs/screenshots/dashboard.png) | ![Game Detail Screenshot](docs/screenshots/detail.png) |

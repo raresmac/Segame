@@ -39,6 +39,9 @@ const api = {
   updateUserGameData: (appid: number, data: UserGameUpdateInput): Promise<{ success: boolean }> =>
     ipcRenderer.invoke('library:update-user-data', appid, data),
 
+  deleteGame: (appid: number): Promise<{ success: boolean }> =>
+    ipcRenderer.invoke('library:delete-game', appid),
+
   // Custom Collections API
   getCollections: (): Promise<Collection[]> => ipcRenderer.invoke('collections:get-all'),
 

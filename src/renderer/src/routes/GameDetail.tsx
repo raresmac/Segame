@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from '@tanstack/react-router';
-import { ArrowLeft, Star, Clock, Calendar, Check, Award, Eye, Edit3, Tag, Heart } from 'lucide-react';
+import { ArrowLeft, Star, Clock, Calendar, Check, Award, Eye, Edit3, Tag, Heart, Trash2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
 import { GameDetails, Collection } from '../../shared/types';
@@ -620,6 +620,19 @@ export function GameDetail() {
               )}
             </div>
           </div>
+          {/* Remove from Library */}
+          <button
+            onClick={async () => {
+              if (!game) return;
+              if (!window.confirm(`Remove "${game.name}" from your library?`)) return;
+              await window.api.deleteGame(appIdNum);
+              navigate({ to: '/' });
+            }}
+            className="w-full py-2.5 rounded-xl border border-rose-500/20 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold flex items-center justify-center gap-2 transition"
+          >
+            <Trash2 size={14} />
+            Remove from Library
+          </button>
         </aside>
 
       </div>

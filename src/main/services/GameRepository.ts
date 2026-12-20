@@ -235,6 +235,16 @@ export class GameRepository {
   }
 
   /**
+   * Deletes a game and its associated metadata, tracking data, and collection links.
+   */
+  async deleteGame(appid: number): Promise<void> {
+    await this.db.delete(schema.gameCollections).where(eq(schema.gameCollections.appid, appid));
+    await this.db.delete(schema.userGameData).where(eq(schema.userGameData.appid, appid));
+    await this.db.delete(schema.gameMetadata).where(eq(schema.gameMetadata.appid, appid));
+    await this.db.delete(schema.games).where(eq(schema.games.appid, appid));
+  }
+
+  /**
    * Asynchronously attempts to retrieve hero banner art from SteamGridDB without blocking.
    */
   private async fetchBackgroundBanner(appid: number): Promise<void> {
